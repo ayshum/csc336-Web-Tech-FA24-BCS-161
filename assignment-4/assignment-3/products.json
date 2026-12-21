@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Snickers Crunch", "category": "Monthly Drop", "price": 430, "image": "images/snickers.jpg", "description": "A rich chocolate cookie loaded with peanuts, caramel and nougat." },
+  { "id": 2, "name": "Happy Camper", "category": "Crumble Cold", "price": 590, "image": "images/happy-camper.jpg", "description": "Bold root beer served ice cold over crushed ice." },
+  { "id": 3, "name": "Sunshine Sipper", "category": "Crumble Cold", "price": 590, "image": "images/sunshine-sipper.jpg", "description": "Lemon-lime fizz with fresh orange slices and a splash of sunshine." },
+  { "id": 4, "name": "EZ Breezy", "category": "Crumble Cold", "price": 590, "image": "images/ez-breezy.jpg", "description": "Smooth cola over ice with a fresh lime wedge for an easy sip." },
+  { "id": 5, "name": "Lime & Dandy", "category": "Crumble Cold", "price": 590, "image": "images/lime-dandy.jpg", "description": "Sparkling lemon-lime soda topped with juicy lime slices." },
+  { "id": 6, "name": "Chocolate Filled Hazelnut", "category": "Cookies", "price": 430, "image": "images/hazelnut.jpg", "description": "Decadent surprise oozing hazelnut filled center within a soft, gooey, chocolate chunk delight." },
+  { "id": 7, "name": "Red Velvet", "category": "Cookies", "price": 340, "image": "images/red-velvet.jpg", "description": "A bold red velvet cookie with a cream cheese center." },
+  { "id": 8, "name": "Lotus Lava", "category": "Cookies", "price": 460, "image": "images/lotus-lava.jpg", "description": "A rich Lotus-filled cookie." },
+  { "id": 9, "name": "Cookies N Cream Shake", "category": "Ice Cream Shakes", "price": 630, "image": "images/cookies-and-cream-shake.jpg", "description": "Crushed Oreos mixed into vanilla ice cream, topped with whipped cream." },
+  { "id": 10, "name": "Strawberry Shake", "category": "Ice Cream Shakes", "price": 600, "image": "images/strawberry-shake.jpg", "description": "Fresh strawberry puree blended with ice cream." }
+]

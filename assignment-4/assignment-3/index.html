@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Crumble</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+      <!-- Top bar -->
+  <header class="bg-white border-bottom">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 py-2">
+      <div class="d-flex align-items-center">
+        <img src="images/logo.png" alt="Crumble logo" width="60" class="me-3">
+        <div>
+          <strong>Delivery to</strong>
+          <div class="small text-muted">Upper Mall, Lahore - eta 35 minutes.</div>
+        </div>
+      </div>
+      <div>
+        <!-- CART WALA BUTTON -->
+         <a href="cart.html" class="btn btn-info me-2">🛒 Cart (<span id="cart-count">0</span>)</a>
+      </div>
+    </div>
+  </header>
+
+    <!-- Category navbar -->
+  <nav class="navbar navbar-expand-md navbar-dark category-bar">
+    <div class="container">
+      <span class="navbar-brand d-md-none">Menu</span>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#categoryMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="categoryMenu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="#monthly-drop">Monthly Drop</a></li>
+          <li class="nav-item"><a class="nav-link" href="#crumble-cold">Crumble Cold</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cookies">Cookies</a></li>
+          <li class="nav-item"><a class="nav-link" href="#shakes">Ice Cream Shakes</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+    <!-- Banner -->
+  <main class="container">
+
+  <input type="text" class="form-control my-3" placeholder="Search for">
+
+  <section id="monthly-drop" class="my-4">
+    <h2>Monthly Drop</h2>
+    <div class="row g-3" id="monthly-drop-list"></div>
+  </section>
+
+  <section id="crumble-cold" class="my-4">
+    <h2>Crumble Cold</h2>
+    <div class="row g-3" id="crumble-cold-list"></div>
+  </section>
+
+  <section id="cookies" class="my-4">
+    <h2>Cookies</h2>
+    <div class="row g-3" id="cookies-list"></div>
+  </section>
+
+  <section id="shakes" class="my-4">
+    <h2>Ice Cream Shakes</h2>
+    <div class="row g-3" id="shakes-list"></div>
+  </section>
+
+</main>
+
+    <!-- Footer -->
+  <footer class="bg-white border-top mt-5 py-4">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-12 col-md-6">
+          <img src="images/logo.png" alt="Crumble logo" width="80" class="mb-2">
+          <h5>Crumble</h5>
+          <p class="mb-1"><strong>Phone:</strong> +923357555722</p>
+          <p class="mb-1"><strong>Email:</strong> support@crumblepakistan.com</p>
+          <p class="mb-1"><strong>Address:</strong> MM Alam Road, Gulberg, Lahore</p>
+        </div>
+
+          <div class="col-12 col-md-6">
+          <h5>Our Timings</h5>
+          <p class="mb-1">Monday: 10:00 AM - 03:00 AM</p>
+          <p class="mb-1">Tuesday - Friday: 10:00 AM - 02:00 AM</p>
+          <p class="mb-1">Saturday - Sunday: 10:00 AM - 03:00 AM</p>
+          <div class="mt-3">
+            <a href="#" class="me-3">Terms and conditions</a>
+            <a href="#" class="me-3">Privacy Policy</a>
+            <a href="#">FAQs</a>
+          </div>
+        </div>
+
+      </div>
+      <hr>
+      <p class="text-center small text-muted mb-0">&copy; 2026 Crumble</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>
