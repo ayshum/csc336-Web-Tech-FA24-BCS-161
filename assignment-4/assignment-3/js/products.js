@@ -1,6 +1,6 @@
 // Load the products from the JSON file
 let allProducts = [];
-fetch("products.json")
+fetch("http://localhost:3000/api/products")
   .then(function (response) {
     return response.json();
   })

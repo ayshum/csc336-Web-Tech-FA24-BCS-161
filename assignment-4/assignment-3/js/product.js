@@ -4,19 +4,15 @@ const productId = Number(params.get("id")) || 1;
 
 let currentProduct = null;
 
-fetch("products.json")
+fetch("http://localhost:3000/api/products/" + productId)
   .then(function (response) {
+    if (!response.ok) {
+      throw new Error("Product not found");
+    }
     return response.json();
   })
-  .then(function (products) {
-    currentProduct = products.find(function (p) {
-      return p.id === productId;
-    });
-
-    if (!currentProduct) {
-      document.getElementById("product-name").textContent = "Product not found";
-      return;
-    }
+  .then(function (product) {
+    currentProduct = product;
 
     document.title = currentProduct.name + " - Crumble";
     document.getElementById("crumb-name").textContent = currentProduct.name;
@@ -29,14 +25,6 @@ fetch("products.json")
     img.alt = currentProduct.name;
   })
   .catch(function (error) {
+    document.getElementById("product-name").textContent = "Product not found";
     console.log("Could not load product:", error);
   });
-
-// Add To Cart button with the chosen quantity
-document.getElementById("add-btn").addEventListener("click", function () {
-  const quantity = Number(document.getElementById("quantity").value);
-
-  if (currentProduct && quantity >= 1) {
-    addToCart(currentProduct, quantity);
-  }
-});
