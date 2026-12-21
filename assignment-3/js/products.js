@@ -1,9 +1,11 @@
 // Load the products from the JSON file
+let allProducts = [];
 fetch("products.json")
   .then(function (response) {
     return response.json();
   })
   .then(function (products) {
+    allProducts = products;
     showCategory(products, "Monthly Drop", "monthly-drop-list");
     showCategory(products, "Crumble Cold", "crumble-cold-list");
     showCategory(products, "Cookies", "cookies-list");
@@ -40,4 +42,15 @@ function makeCard(p) {
       </div>
     </div>
   `;
-}
+}// One listener for all "Add To Cart" buttons
+document.addEventListener("click", function (event) {
+  if (event.target.classList.contains("add-btn")) {
+    const id = Number(event.target.dataset.id);
+
+    const product = allProducts.find(function (p) {
+      return p.id === id;
+    });
+
+    addToCart(product, 1);
+  }
+});
