@@ -1,5 +1,6 @@
 require("dotenv").config();
 const authRoutes = require("./routes/auth");
+const orderRoutes = require("./routes/orders");
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -15,7 +16,7 @@ app.use(logger);
 
 app.use("/api/products", productRoutes);
 app.use("/api/auth", authRoutes);
-
+app.use("/api/orders", orderRoutes);
 
 // connect to MongoDB, then start the server
 mongoose.connect(process.env.MONGO_URI)
