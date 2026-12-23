@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #ffe4ee; color: #3b1f14; max-width: 400px; margin: 40px auto; padding: 0 16px; }
+    button, input { font-size: 18px; padding: 8px 14px; }
+    input { width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>Our Products</h1>
+  <p id="status">Loading...</p>
+  <ul id="list"></ul>
+
+  <script>
+    const status = document.getElementById("status");
+    const list = document.getElementById("list");
+
+    fetch("/api/products")
+      .then(function (response) {
+        return response.json();
+      })
+      .then(function (products) {
+        status.textContent = "";
+        products.forEach(function (product) {
+          const li = document.createElement("li");
+          li.textContent = product.name + " - Rs. " + product.price;
+          list.appendChild(li);
+        });
+      })
+      .catch(function () {
+        status.textContent = "Could not load products. Is the server running?";
+      });
+  </script>
+</body>
+</html>
