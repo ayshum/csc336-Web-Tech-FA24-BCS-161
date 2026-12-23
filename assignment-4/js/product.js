@@ -28,3 +28,9 @@ fetch("http://localhost:3000/api/products/" + productId)
     document.getElementById("product-name").textContent = "Product not found";
     console.log("Could not load product:", error);
   });
+  document.getElementById("add-btn").addEventListener("click", function () {
+  const quantity = Number(document.getElementById("quantity").value);
+  if (currentProduct && quantity >= 1) {
+    addToCart(currentProduct, quantity);
+  }
+});
