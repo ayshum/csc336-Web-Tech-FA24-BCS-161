@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #ffe4ee; color: #3b1f14; max-width: 400px; margin: 40px auto; padding: 0 16px; }
+    button, input { font-size: 18px; padding: 8px 14px; }
+    input { width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>Product Search</h1>
+  <input type="text" id="search" placeholder="Search products">
+  <ul id="list"></ul>
+
+  <script>
+    const products = [
+      "Snickers Crunch", "Chocolate Chip", "Chocolate Filled Hazelnut", "Red Velvet",
+      "Lotus Biscoff", "Happy Camper", "Sunshine Sipper", "EZ Breezy",
+      "Lime & Dandy", "Oreo Ice Cream Shake"
+    ];
+    const search = document.getElementById("search");
+    const list = document.getElementById("list");
+
+    function showProducts(items) {
+      list.innerHTML = "";
+      items.forEach(function (name) {
+        const li = document.createElement("li");
+        li.textContent = name;
+        list.appendChild(li);
+      });
+    }
+
+    search.addEventListener("input", function () {
+      const text = search.value.toLowerCase();
+      const matches = products.filter(function (name) {
+        return name.toLowerCase().includes(text);
+      });
+      showProducts(matches);
+    });
+
+    showProducts(products);
+  </script>
+</body>
+</html>
