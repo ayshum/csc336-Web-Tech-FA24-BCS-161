@@ -15,8 +15,7 @@ function clearError(fieldId) {
   document.getElementById(fieldId).classList.remove("is-invalid");
   document.getElementById(fieldId + "-error").textContent = "";
 }
-
-form.addEventListener("submit", function (event) {
+form.addEventListener("submit", async function (event) {
   event.preventDefault(); // stop the form from sending
 
   const name = document.getElementById("name").value.trim();
@@ -63,12 +62,38 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
-  // everything is fine
-  const successBox = document.getElementById("success-box");
-  successBox.textContent = "Thank you, " + name + "! Your order has been placed.";
-  successBox.classList.remove("d-none");
+    // everything is fine, send the order
+  const token = localStorage.getItem("token");
+  if (!token) {
+    window.location.href = "login.html";
+    return;
+  }
 
-  cart = [];
-  saveCart();
-  form.reset();
+  const successBox = document.getElementById("success-box");
+
+  try {
+    const response = await fetch("http://localhost:3000/api/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify({ items: cart })
+    });
+    const data = await response.json();
+
+    if (response.ok) {
+      successBox.className = "alert alert-success";
+      successBox.textContent = "Thank you, " + name + "! Your order has been placed.";
+      cart = [];
+      saveCart();
+      form.reset();
+    } else {
+      successBox.className = "alert alert-danger";
+      successBox.textContent = data.message;
+    }
+  } catch (error) {
+    successBox.className = "alert alert-danger";
+    successBox.textContent = "Could not reach the server.";
+  }
 });
