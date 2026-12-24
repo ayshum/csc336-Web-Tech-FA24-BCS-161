@@ -38,10 +38,12 @@
       </button>
       <div class="collapse navbar-collapse" id="categoryMenu">
         <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link active" href="/#monthly-drop">Monthly Drop</a></li>
-          <li class="nav-item"><a class="nav-link" href="/#crumble-cold">Crumble Cold</a></li>
-          <li class="nav-item"><a class="nav-link" href="/#cookies">Cookies</a></li>
-          <li class="nav-item"><a class="nav-link" href="/#shakes">Ice Cream Shakes</a></li>
+          <!-- each link filters by its category -->
+          <% ['Monthly Drop', 'Crumble Cold', 'Cookies', 'Ice Cream Shakes'].forEach(function (name) { %>
+            <li class="nav-item">
+              <a class="nav-link <%= locals.currentCategory === name ? 'active' : '' %>" href="/?category=<%= encodeURIComponent(name) %>"><%= name %></a>
+            </li>
+          <% }); %>
         </ul>
       </div>
     </div>

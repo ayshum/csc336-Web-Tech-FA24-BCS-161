@@ -8,8 +8,14 @@
       </h5>
       <p class="card-text text-muted"><%= product.description %></p>
       <span class="badge bg-primary mb-2">Rs. <%= product.price.toFixed(2) %></span>
+      <!-- stock labels -->
+      <% if (product.stock === 0) { %>
+        <span class="badge bg-danger mb-2">Out of stock</span>
+      <% } else if (product.stock < L) { %>
+        <span class="badge bg-warning text-dark mb-2">Low stock</span>
+      <% } %>
       <br>
-      <button class="btn btn-info">Add To Cart</button>
+      <button class="btn btn-info" <%= product.stock > 0 ? '' : 'disabled' %>>Add To Cart</button>
     </div>
   </div>
 </div>

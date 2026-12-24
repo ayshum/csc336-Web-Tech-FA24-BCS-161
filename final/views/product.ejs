@@ -25,7 +25,9 @@
 
         <!-- in stock or not -->
         <% if (product.stock > 0) { %>
-          <p class="text-success fw-bold">In stock</p>
+          <p class="text-success fw-bold">In stock
+            <% if (product.stock < L) { %><span class="badge bg-warning text-dark">Low stock</span><% } %>
+          </p>
         <% } else { %>
           <p class="text-danger fw-bold">Out of stock</p>
         <% } %>
