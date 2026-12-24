@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+
+  <!-- add / edit product form -->
+  <main class="container my-4" style="max-width: 600px;">
+    <h2>Product details</h2>
+
+    <!-- every validation error -->
+    <% if (errors.length) { %>
+      <div class="alert alert-danger">
+        <% errors.forEach(function (text) { %>
+          <div><%= text %></div>
+        <% }); %>
+      </div>
+    <% } %>
+
+    <form action="<%= action %>" method="POST" novalidate>
+      <label class="form-label">Name</label>
+      <input type="text" name="name" class="form-control mb-3" value="<%= product.name %>">
+
+      <label class="form-label">Price</label>
+      <input type="text" name="price" class="form-control mb-3" value="<%= product.price %>">
+
+      <label class="form-label">Category</label>
+      <select name="category" class="form-select mb-3">
+        <option value="">Pick one</option>
+        <% categories.forEach(function (c) { %>
+          <option value="<%= c %>" <%= product.category === c ? 'selected' : '' %>><%= c %></option>
+        <% }); %>
+      </select>
+
+      <label class="form-label">Image path</label>
+      <input type="text" name="image" class="form-control mb-3" value="<%= product.image %>" placeholder="/images/snickers.jpg">
+
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-control mb-3" rows="3"><%= product.description %></textarea>
+
+      <label class="form-label">Stock</label>
+      <input type="text" name="stock" class="form-control mb-3" value="<%= product.stock %>">
+
+      <button type="submit" class="btn btn-info">Save</button>
+      <a href="/admin/products" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+  </main>
+
+<%- include('../partials/footer') %>

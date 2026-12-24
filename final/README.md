@@ -1,62 +1,46 @@
-# Assignment 2 - Crumble E-commerce Site (Static, Responsive Pages)
+# Lab Final - Crumble on Express and MongoDB
 
-Course: CSC336 Web Technologies
+- **Name:** Ayshum Kashif
+- **Roll number:** FA24-BCS-161
+- **N** = 61, **P** = 9 (products seeded), **S** = 5 (per page), **L** = 3 (low stock limit)
 
-## Reference Site
+## How to run
 
-- **Name:** Crumble
-- **URL:** https://crumblelocal.com/
-- **Screenshot of the reference home page:**
+1. Copy `.env.example` to `.env` and set:
+   - `MONGO_URI` - MongoDB connection string
+   - `ADMIN_PASSWORD` - admin login password
+   - `SESSION_SECRET` - any long random text
+   - `PORT` - optional, 3000 by default
+2. `npm install`
+3. `npm run seed`
+4. `npm start`
 
-![Crumble reference home page](images/reference-site.png)
+## Routes
 
-## What I Built
-
-- `index.html` - Home page with a header (logo, delivery info, cart button, sign in button), a blue category navbar, a banner, a search box, and product cards grouped into sections (Monthly Drop, Crumble Cold, Cookies, Ice Cream Shakes), followed by a footer.
-- `product.html` - Product page for the **Snickers Crunch** cookie with a breadcrumb, a larger image, name, price, description, a quantity selector and an "Add To Cart" button, followed by the same footer as the home page.
-- `css/style.css` - My own CSS (the blue color used for the category navbar).
-
-No JavaScript was written for this assignment. The cart, the "Add To Cart" buttons, the search box and the sign in button do not work yet.
-
-## Tools Used
-
-- HTML and CSS
-- **Bootstrap 5.3.3** (loaded from a CDN link), used for:
-  - the grid (`row`, `col-12 col-md-6 col-lg-3`) that lays out the product cards and the product page
-  - the navbar (it collapses into a menu button on small screens)
-  - cards, buttons, badges, the breadcrumb and the quantity input
-  - Flexbox helper classes (`d-flex`, `justify-content-between`, `gap-2`, ...) for the header
-- Bootstrap's own script is included only so the navbar menu button can open and close. I did not write any JavaScript.
-
-## Responsive Behavior
-
-| Screen width | What changes |
+| Route | What it does |
 |---|---|
-| Phone (about 375px) | One product card per row, the navbar links collapse into a menu button, and on the product page the image sits above the details |
-| Tablet (about 768px) | Two product cards per row, the navbar links appear in a row, and the product page shows the image and details side by side |
-| Desktop (992px and above) | Four product cards per row |
+| `GET /` | Home page with search, category, sort and pages |
+| `GET /products/:id` | One product |
+| `GET /admin/login` | Login form |
+| `POST /admin/login` | Checks the password |
+| `POST /admin/logout` | Destroys the session |
+| `GET /admin/products` | Product table |
+| `GET /admin/products/new` | Empty product form |
+| `POST /admin/products` | Creates a product |
+| `GET /admin/products/:id/edit` | Edit form |
+| `POST /admin/products/:id` | Updates a product |
+| `POST /admin/products/:id/delete` | Deletes a product |
 
-Screenshots of all three widths are in the completion PDF.
+## Files changed
 
-## Differences From the Original Site
+- Added: `app.js`, `config.js`, `seed.js`, `package.json`, `package-lock.json`, `.gitignore`, `.env.example`
+- Added: `models/Product.js`, `routes/shop.js`, `routes/admin.js`, `middleware/requireAdmin.js`
+- Added: `views/index.ejs`, `views/product.ejs`, `views/404.ejs`, `views/500.ejs`
+- Added: `views/partials/header.ejs`, `footer.ejs`, `card.ejs`
+- Added: `views/admin/login.ejs`, `list.ejs`, `form.ejs`
+- Moved: `css/` and `images/` into `public/`
+- Removed: `index.html`, `product.html` (now EJS views)
 
-- I left out the Crumble Pot category.
-- The Crumble Cold section shows four drinks of my own choosing (Happy Camper, Sunshine Sipper, EZ Breezy, Lime & Dandy) instead of the original drinks.
-- Some descriptions and prices are placeholders.
+## AI tools used
 
-## Folder Structure
-
-```
-assignment-2/
-├── index.html
-├── product.html
-├── README.md
-├── completion.pdf
-├── css/
-│   └── style.css
-└── images/
-```
-
-## How to View
-
-Open `index.html` in a browser. Click the "Snickers Crunch" title on the home page to open the product page.
+- Claude
