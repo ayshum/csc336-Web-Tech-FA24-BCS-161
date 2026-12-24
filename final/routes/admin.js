@@ -104,9 +104,13 @@ router.post("/products/:id", async function (req, res) {
   const id = req.params.id;
   if (!mongoose.isValidObjectId(id)) return notFound(res);
 
+  // unknown id -> 404, even if the form is bad
+  if (!(await Product.exists({ _id: id }))) return notFound(res);
+
   try {
-    const product = await Product.findByIdAndUpdate(id, readForm(req.body), { runValidators: true });
-    if (!product) return notFound(res);
+    const data = readForm(req.body);
+    await new Product(data).validate(); // checks every field, so all errors show (saves nothing)
+    await Product.findByIdAndUpdate(id, data, { runValidators: true });
     req.flash("success", "Product updated");
     res.redirect("/admin/products");
   } catch (error) {
