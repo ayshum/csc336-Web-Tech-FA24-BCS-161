@@ -29,6 +29,15 @@
     </div>
   </header>
 
+  <!-- logout shows only on admin pages -->
+  <% if (locals.showLogout) { %>
+    <div class="container text-end py-2">
+      <form action="/admin/logout" method="POST">
+        <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+      </form>
+    </div>
+  <% } %>
+
     <!-- Category navbar -->
   <nav class="navbar navbar-expand-md navbar-dark category-bar">
     <div class="container">
@@ -48,4 +57,14 @@
       </div>
     </div>
   </nav>
+
+  <!-- flash messages -->
+  <div class="container">
+    <% (locals.success || []).forEach(function (text) { %>
+      <div class="alert alert-success mt-3"><%= text %></div>
+    <% }); %>
+    <% (locals.error || []).forEach(function (text) { %>
+      <div class="alert alert-danger mt-3"><%= text %></div>
+    <% }); %>
+  </div>
 

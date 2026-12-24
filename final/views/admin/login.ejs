@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+
+  <!-- admin login form -->
+  <main class="container my-5" style="max-width: 420px;">
+    <h2>Admin Login</h2>
+    <form action="/admin/login" method="POST">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" id="password" name="password" class="form-control mb-3" required>
+      <button type="submit" class="btn btn-info">Log In</button>
+    </form>
+  </main>
+
+<%- include('../partials/footer') %>
