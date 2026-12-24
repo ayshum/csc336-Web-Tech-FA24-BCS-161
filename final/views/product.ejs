@@ -6,26 +6,36 @@
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="/">Home</a></li>
-        <li class="breadcrumb-item active">Snickers Crunch</li>
+        <li class="breadcrumb-item active"><%= product.name %></li>
       </ol>
     </nav>
 
     <div class="row g-4">
 
       <div class="col-12 col-md-6">
-        <img src="/images/snickers.jpg" alt="Snickers Crunch cookie" class="img-fluid rounded">
+        <img src="<%= product.image || '/images/logo.png' %>" alt="<%= product.name %>" class="img-fluid rounded">
       </div>
 
+      <!-- details on the right -->
       <div class="col-12 col-md-6">
-        <h1>Snickers Crunch</h1>
-        <p class="text-muted">A rich chocolate cookie loaded with peanuts, caramel and nougat, stacked with gooey Snickers pieces.</p>
-        <h3><span class="badge bg-primary">Rs. 430.00</span></h3>
-                <div class="d-flex align-items-center gap-3 mt-4">
+        <h1><%= product.name %></h1>
+        <p class="mb-1"><strong>Category:</strong> <%= product.category %></p>
+        <p class="text-muted"><%= product.description %></p>
+        <h3><span class="badge bg-primary">Rs. <%= product.price.toFixed(2) %></span></h3>
+
+        <!-- in stock or not -->
+        <% if (product.stock > 0) { %>
+          <p class="text-success fw-bold">In stock</p>
+        <% } else { %>
+          <p class="text-danger fw-bold">Out of stock</p>
+        <% } %>
+
+        <div class="d-flex align-items-center gap-3 mt-4">
           <div>
             <label for="quantity" class="form-label mb-1">Quantity</label>
             <input type="number" id="quantity" class="form-control" value="1" min="1" max="10" style="width: 90px;">
           </div>
-          <button class="btn btn-info btn-lg mt-4">Add To Cart</button>
+          <button class="btn btn-info btn-lg mt-4" <%= product.stock > 0 ? '' : 'disabled' %>>Add To Cart</button>
         </div>
       </div>
 

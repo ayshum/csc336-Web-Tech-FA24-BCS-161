@@ -1,0 +1,15 @@
+<!-- one product card (same design as assignment 2) -->
+<div class="col-12 col-md-6 col-lg-3">
+  <div class="card h-100">
+    <img src="<%= product.image || '/images/logo.png' %>" class="card-img-top" alt="<%= product.name %>">
+    <div class="card-body">
+      <h5 class="card-title">
+        <a href="/products/<%= product._id %>" class="text-decoration-none text-dark"><%= product.name %></a>
+      </h5>
+      <p class="card-text text-muted"><%= product.description %></p>
+      <span class="badge bg-primary mb-2">Rs. <%= product.price.toFixed(2) %></span>
+      <br>
+      <button class="btn btn-info">Add To Cart</button>
+    </div>
+  </div>
+</div>

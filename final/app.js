@@ -18,6 +18,17 @@ app.use(express.static(path.join(__dirname, "public")));
 // home page + product page
 app.use("/", shopRoutes);
 
+// no route matched -> 404 page
+app.use(function (req, res) {
+  res.status(404).render("404", { message: "Page not found" });
+});
+
+// error handler (4 parameters), must stay last
+app.use(function (error, req, res, next) {
+  console.error(error); // full error only in the terminal
+  res.status(500).render("500");
+});
+
 // connect to MongoDB first, only then start the server
 mongoose.connect(process.env.MONGO_URI)
   .then(function () {
