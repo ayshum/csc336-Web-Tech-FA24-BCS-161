@@ -1,13 +1,36 @@
 <%- include('../partials/header') %>
 
-  <!-- admin product list -->
+  <!-- admin product table -->
   <main class="container my-4">
-    <h2>Products</h2>
-    <ul>
-      <% products.forEach(function (product) { %>
-        <li><%= product.name %> - Rs. <%= product.price.toFixed(2) %></li>
-      <% }); %>
-    </ul>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2>Products</h2>
+      <a href="/admin/products/new" class="btn btn-info">Add new product</a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead>
+          <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <% products.forEach(function (product) { %>
+            <tr>
+              <td><%= product.name %></td>
+              <td><%= product.category %></td>
+              <td>Rs. <%= product.price.toFixed(2) %></td>
+              <td><%= product.stock %></td>
+              <td class="d-flex gap-2">
+                <a href="/admin/products/<%= product._id %>/edit" class="btn btn-outline-primary btn-sm">Edit</a>
+                <!-- delete has to be a POST, so it is a small form -->
+                <form action="/admin/products/<%= product._id %>/delete" method="POST">
+                  <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
   </main>
 
 <%- include('../partials/footer') %>
